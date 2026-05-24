@@ -1,8 +1,12 @@
 const express = require("express");
 const ToolController = require("../controllers/ToolController");
+const ToolService = require("../services/ToolService");
+const ToolRepository = require("../repositories/ToolRepository");
 const router = express.Router()
 
-const toolController = new ToolController()
+const targetRepository = new ToolRepository();
+const targetService = new ToolService(targetRepository);
+const toolController = new ToolController(targetService);
 
 // localhost:5000/api/tools/
 router.get("/", toolController.getAllTools)

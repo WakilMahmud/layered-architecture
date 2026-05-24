@@ -1,9 +1,10 @@
-const ToolService = require("../services/ToolService")
+const ToolService = require("../services/ToolService");
+const ApiResponse = require("../utils/ApiResponse");
 
 
 class ToolController {
-    constructor() {
-        this.toolService = new ToolService()
+    constructor(toolService) {
+        this.toolService = toolService;
     }
     /**
      * 
@@ -37,18 +38,10 @@ class ToolController {
                 tools = await this.toolService.getAllTools(filters, options)
             }
 
-            res.status(200).json({
-                success: true,
-                count: tools.length,
-                data: tools
-            })
-
+            return ApiResponse.ok(res, tools, Messages.TOOL.FETCHED, { count: tools.length });
 
         } catch (error) {
-            res.status(500).json({
-                success: false,
-                message: error.message
-            });
+            return ApiResponse.error(res, error.message);
         }
     }
 

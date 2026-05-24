@@ -4,8 +4,8 @@ const ToolRepository = require("../repositories/ToolRepository")
  * Business logic
  */
 class ToolService {
-    constructor() {
-        this.toolRepository = new ToolRepository()
+    constructor(toolRepository) {
+        this.toolRepository = toolRepository;
     }
 
     /**
